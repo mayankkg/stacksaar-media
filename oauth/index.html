@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Authorization received</title>
+<style>body{font:16px/1.5 -apple-system,system-ui,sans-serif;background:#0B1020;color:#F4F6FB;max-width:640px;margin:10vh auto;padding:0 20px}
+code{word-break:break-all;background:#182042;padding:10px;display:block;border-radius:8px}</style></head>
+<body><h1>Almost done</h1>
+<p>Copy the <b>full address</b> of this page from the browser's address bar and paste it into your local dashboard
+(Settings &rarr; Instagram &rarr; step 3). Nothing is sent anywhere by this page.</p>
+<p id="state"></p>
+<script>
+  // Static page: no network requests, no storage. It only tells you whether a code is present.
+  var p = new URLSearchParams(location.search);
+  document.getElementById('state').textContent = p.get('code') ? 'Authorization code received.' :
+    (p.get('error') ? 'Authorization was denied: ' + (p.get('error_description') || p.get('error')) : 'No code found in this URL.');
+</script></body></html>
